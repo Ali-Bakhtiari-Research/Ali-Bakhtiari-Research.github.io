@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Bakhtiari — Water Resources, Remote Sensing &amp; Machine Learning</title>
+  <meta name="description" content="Academic portfolio of Ali Bakhtiari, M.Sc. in Water Resources Management at Sharif University of Technology, working on evapotranspiration, remote sensing, and machine learning.">
+  <meta name="author" content="Ali Bakhtiari">
+  <meta name="theme-color" content="#0f5fa8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        theme = localStorage.getItem("theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (error) {}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7s6 6.1 6 10.3a6 6 0 0 1-12 0C6 8.8 12 2.7 12 2.7z"/><path d="M9 13.5a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.5 3.5 0 0 1 17 18H7z"/><path d="M8 21h8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16l3-5 3 3 5-7"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M3 7c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2"/><path d="M3 12c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2"/><path d="M3 17c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 3-2"/></symbol>
+    <symbol id="i-exchange" viewBox="0 0 24 24"><path d="M7 17V6M7 6L4 9M7 6l3 3"/><path d="M17 7v11M17 18l3-3M17 18l-3-3"/></symbol>
+    <symbol id="i-graduation" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 11-8 11S4 15.5 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 5v16"/><path d="M8 7h7M8 11h7"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13L7 22l5-2.5L17 22l-1.5-9"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Ali Bakhtiari, back to top">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-name">Ali Bakhtiari</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#education">Education</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#skills">Skills</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">M.Sc. Water Resources Engineering · Sharif University of Technology</p>
+          <h1>Ali Bakhtiari</h1>
+          <p class="hero-lead">
+            Researcher working at the intersection of hydrology, Earth
+            observation, and machine learning — turning satellite and climate
+            data into better evapotranspiration estimates for water-scarce basins.
+          </p>
+          <ul class="hero-tags" aria-label="Focus areas">
+            <li>Remote Sensing</li>
+            <li>Machine Learning</li>
+            <li>Water Resources</li>
+            <li>Python &amp; GIS</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="#publications">
+              View publications
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="assets/Ali-Bakhtiari-CV.pdf" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+              Download CV
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Profile summary">
+          <div class="hero-avatar" aria-hidden="true">AB</div>
+          <h2>Ali Bakhtiari</h2>
+          <p class="hero-card-role">Water resources · Earth observation · Machine learning</p>
+          <ul class="hero-card-list">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-graduation"/></svg>
+              M.Sc., Sharif University of Technology
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              Tehran, Iran
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              <a href="mailto:ali.bakhtiari.research@gmail.com">ali.bakhtiari.research@gmail.com</a>
+            </li>
+          </ul>
+          <p class="status">Open to research collaboration</p>
+        </aside>
+      </div>
+
+      <div class="container">
+        <ul class="stats" aria-label="At a glance">
+          <li><strong>2</strong><span>Degrees</span></li>
+          <li><strong>1</strong><span>EGU 2024 abstract</span></li>
+          <li><strong>2</strong><span>Manuscripts in prep</span></li>
+          <li><strong>7</strong><span>Research areas</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy" data-reveal>
+          <p class="eyebrow">About</p>
+          <h2>From satellite data to <span class="gradient-text">water decisions</span></h2>
+          <p class="section-lead">
+            I am a water resources engineer and researcher who recently completed
+            an M.Sc. at Sharif University of Technology. My graduate research
+            estimates daily reference evapotranspiration in the Lake Urmia Basin
+            by combining satellite observations, atmospheric reanalysis, and
+            machine learning.
+          </p>
+          <p>
+            I work mostly in Python, building reproducible workflows for Landsat,
+            Sentinel-2, MODIS, ERA5, and CHIRPS data. I care about models that are
+            not only accurate but interpretable, and about connecting them to real
+            water-management questions.
+          </p>
+          <p>
+            My broader interests include land–atmosphere interactions, climate
+            variability, hydrological processes, and the integration of Earth
+            observation with process-based environmental modeling.
+          </p>
+          <div class="about-actions">
+            <a class="btn btn-primary" href="#research">
+              Explore my research
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="btn btn-outline" href="mailto:ali.bakhtiari.research@gmail.com">Get in touch</a>
+          </div>
+        </div>
+
+        <aside class="card card-pad facts" data-reveal>
+          <h3>Quick facts</h3>
+          <dl>
+            <div>
+              <dt>Based in</dt>
+              <dd>Tehran, Iran</dd>
+            </div>
+            <div>
+              <dt>Graduate degree</dt>
+              <dd>M.Sc. Civil Engineering (Water Resources Management), 2023–2026</dd>
+            </div>
+            <div>
+              <dt>Undergraduate degree</dt>
+              <dd>B.Sc. Civil Engineering, 2018–2023</dd>
+            </div>
+            <div>
+              <dt>Research focus</dt>
+              <dd>Evapotranspiration, remote sensing, machine learning, hydrological modeling</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:ali.bakhtiari.research@gmail.com">ali.bakhtiari.research@gmail.com</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="research">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Research</p>
+          <h2>Questions I <span class="gradient-text">work on</span></h2>
+          <p>
+            My research connects satellite observations, atmospheric data, and
+            learning algorithms to understand how water moves through
+            landscapes — and to make that understanding useful for basin-scale
+            water management.
+          </p>
+        </header>
+
+        <div class="interest-grid">
+          <article class="card interest-card" data-reveal>
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
+            <h3>Climate &amp; Earth System Modeling</h3>
+            <p>Coupled climate and land-surface processes at basin and regional scales.</p>
+          </article>
+          <article class="card interest-card" data-reveal>
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg></div>
+            <h3>Atmospheric Processes</h3>
+            <p>Meteorological drivers of evapotranspiration, drought, and water demand.</p>
+          </article>
+          <article class="card interest-card" data-reveal>
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg></div>
+            <h3>Remote Sensing</h3>
+            <p>Landsat, Sentinel-2, and MODIS observations for land-surface monitoring.</p>
+          </article>
+          <article class="card interest-card" data-reveal>
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
+            <h3>Environmental Data Analysis</h3>
+            <p>Large spatiotemporal datasets, statistical analysis, and reproducible workflows.</p>
+          </article>
+          <article class="card interest-card" data-reveal>
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-exchange"/></svg></div>
+            <h3>Land–Atmosphere Interactions</h3>
+            <p>How surface conditions and the atmosphere exchange water and energy.</p>
+          </article>
+          <article class="card interest-card" data-reveal>
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></div>
+            <h3>Machine Learning</h3>
+            <p>Tree ensembles and neural networks for environmental prediction.</p>
+          </article>
+          <article class="card interest-card" data-reveal>
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg></div>
+            <h3>Hydrological Modeling</h3>
+            <p>Process-based and data-driven models of water balance and flux.</p>
+          </article>
+        </div>
+
+        <article class="card card-pad thesis-card" data-reveal>
+          <div class="thesis-head">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></div>
+            <div>
+              <p class="badge badge-neutral">2023 — 2026</p>
+              <h3>M.Sc. Thesis Research</h3>
+              <p class="org">Sharif University of Technology · Lake Urmia Basin</p>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li>Integrated satellite, reanalysis, and meteorological data to model daily reference evapotranspiration using statistical and machine-learning methods.</li>
+            <li>Built Python workflows to process and analyze large spatiotemporal datasets, including Landsat, Sentinel, MODIS, ERA5, and precipitation data.</li>
+            <li>Analyzed relationships among remotely sensed land-surface variables, meteorological conditions, soil moisture, and evapotranspiration; evaluated model performance.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Publications</p>
+          <h2>Research <span class="gradient-text">output</span></h2>
+          <p>Conference contributions and manuscripts in progress on remote sensing, evapotranspiration, and drought.</p>
+        </header>
+
+        <div class="pub-list">
+          <article class="card pub-card" data-reveal>
+            <div class="pub-top">
+              <span class="badge badge-green">Presented · EGU 2024</span>
+              <span class="pub-kind">Conference abstract · oral presentation</span>
+            </div>
+            <h3 class="pub-title">
+              <a href="https://doi.org/10.5194/egusphere-egu24-4660">Water Balance Analysis for Reservoirs through Remote Sensing: A Case Study of the Karun (IV) Reservoir in Iran</a>
+            </h3>
+            <p class="pub-authors">
+              Kachoue, M. H., Goli, M., <strong>Bakhtiari, A.</strong>, Sedghi, M.,
+              Hosseinipoor, M., &amp; Khorashadi Zadeh, F.
+            </p>
+            <p class="pub-venue">EGU General Assembly 2024 · Vienna, Austria</p>
+            <a class="text-link" href="https://doi.org/10.5194/egusphere-egu24-4660">
+              DOI: 10.5194/egusphere-egu24-4660
+              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+          </article>
+        </div>
+
+        <h3 class="subhead">Manuscripts in preparation</h3>
+        <div class="pub-list">
+          <article class="card pub-card" data-reveal>
+            <div class="pub-top">
+              <span class="badge badge-amber">In preparation</span>
+              <span class="pub-kind">Thesis-based study</span>
+            </div>
+            <h3 class="pub-title">
+              Estimating Actual Evapotranspiration from Novel Reference
+              Evapotranspiration Estimates: A Machine Learning Approach Across Two
+              Case Studies in California and Urmia Lake
+            </h3>
+            <p class="pub-authors"><strong>Bakhtiari, A.</strong>, Moghaddas, M., &amp; Tajrishy, M.</p>
+            <p class="pub-venue">Using machine learning to estimate actual evapotranspiration from reference evapotranspiration estimates.</p>
+          </article>
+
+          <article class="card pub-card" data-reveal>
+            <div class="pub-top">
+              <span class="badge badge-amber">In preparation</span>
+              <span class="pub-kind">Collaborative study</span>
+            </div>
+            <h3 class="pub-title">
+              Seasonal and Lagged Vegetation Responses to Meteorological Drought
+              Across Agricultural and Natural Lands in the Karkheh Basin
+            </h3>
+            <p class="pub-authors">Khamesh, F., <strong>Bakhtiari, A.</strong>, &amp; Khorashadizadeh, F.</p>
+            <p class="pub-venue">Examining vegetation responses to meteorological drought across agricultural and natural lands.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Education</p>
+          <h2>Academic <span class="gradient-text">background</span></h2>
+          <p>Seven years of civil and water resources engineering at Sharif University of Technology.</p>
+        </header>
+
+        <div class="timeline">
+          <article class="timeline-item" data-reveal>
+            <div class="card card-pad">
+              <p class="dates">Sep 2023 — Sep 2026</p>
+              <h3>M.Sc. in Civil Engineering (Water Resources Management)</h3>
+              <p class="org">Sharif University of Technology · Tehran · GPA 3.27/4.0</p>
+              <p class="thesis-note">
+                Thesis: Daily Reference Evapotranspiration Modeling by Integrating
+                Remote Sensing, Atmospheric Reanalysis, and Machine Learning in the
+                Lake Urmia Basin.
+              </p>
+            </div>
+          </article>
+          <article class="timeline-item" data-reveal>
+            <div class="card card-pad">
+              <p class="dates">Sep 2018 — Jun 2023</p>
+              <h3>B.Sc. in Civil Engineering</h3>
+              <p class="org">Sharif University of Technology · Tehran · GPA 3.2/4.0</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="teaching">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Teaching</p>
+          <h2>Teaching &amp; <span class="gradient-text">coursework</span></h2>
+          <p>Laboratory instruction and graduate training in hydrology, remote sensing, and water systems analysis.</p>
+        </header>
+
+        <div class="two-col">
+          <article class="card card-pad" data-reveal>
+            <div class="card-title-row">
+              <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-graduation"/></svg></div>
+              <div>
+                <p class="dates">Sep — Dec 2026</p>
+                <h3>Teaching Assistant, Hydraulic Lab</h3>
+                <p class="org">Sharif University of Technology · Dr. Mirmosadegh Jamali</p>
+              </div>
+            </div>
+            <ul class="bullets">
+              <li>Assist undergraduate students with laboratory experiments and report writing.</li>
+            </ul>
+          </article>
+
+          <article class="card card-pad" data-reveal>
+            <h3 class="card-heading">Selected coursework</h3>
+            <ul class="course-list">
+              <li><span>Application of RS and GIS in Civil Engineering</span><span class="instructor">Dr. M. Danesh-Yazdi</span></li>
+              <li><span>Hydrological Modeling</span><span class="instructor">Dr. R. Sheikholeslami</span></li>
+              <li><span>Uncertainty Analysis in Hydrological Models</span><span class="instructor">Dr. R. Sheikholeslami</span></li>
+              <li><span>Analysis of Water Resource Systems</span><span class="instructor">Dr. M. Danesh-Yazdi</span></li>
+              <li><span>Advanced Hydrology</span><span class="instructor">Dr. F. Khorashadi Zadeh</span></li>
+              <li><span>Groundwater Pollution</span><span class="instructor">Dr. A. Safaie</span></li>
+              <li><span>Engineering Hydrology</span><span class="instructor">Dr. S. Moghim</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Skills</p>
+          <h2>Tools &amp; <span class="gradient-text">expertise</span></h2>
+          <p>A toolkit spanning programming, machine learning, geospatial analysis, and environmental modeling.</p>
+        </header>
+
+        <div class="skill-grid">
+          <article class="card card-pad skill-card" data-reveal>
+            <h3><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>Programming &amp; Data</h3>
+            <ul class="chips">
+              <li>Python</li><li>MATLAB</li><li>C++</li><li>Pandas</li><li>NumPy</li>
+              <li>Scikit-learn</li><li>Time-series analysis</li>
+            </ul>
+          </article>
+          <article class="card card-pad skill-card" data-reveal>
+            <h3><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg></span>Machine Learning</h3>
+            <ul class="chips">
+              <li>Random Forest</li><li>XGBoost</li><li>LightGBM</li><li>CatBoost</li>
+              <li>SVR</li><li>MLP</li><li>Feature selection</li><li>Hyperparameter tuning</li>
+            </ul>
+          </article>
+          <article class="card card-pad skill-card" data-reveal>
+            <h3><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg></span>Remote Sensing &amp; GIS</h3>
+            <ul class="chips">
+              <li>Google Earth Engine</li><li>ArcGIS</li><li>ENVI</li><li>Landsat</li>
+              <li>Sentinel-2</li><li>MODIS</li><li>Raster processing</li>
+            </ul>
+          </article>
+          <article class="card card-pad skill-card" data-reveal>
+            <h3><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></span>Modeling &amp; Climate Data</h3>
+            <ul class="chips">
+              <li>FAO-56 Penman–Monteith</li><li>ET modeling</li><li>RMSE / MAE / R²</li>
+              <li>ERA5</li><li>CHIRPS</li><li>Soil moisture</li><li>Linux</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="extra-grid">
+          <article class="card card-pad" data-reveal>
+            <h3><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>Languages</h3>
+            <ul class="plain-list">
+              <li>English — Upper-intermediate (TOEFL iBT 98)</li>
+              <li>French — Basic (CEFR A2)</li>
+            </ul>
+          </article>
+          <article class="card card-pad" data-reveal>
+            <h3><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>Certifications</h3>
+            <ul class="plain-list">
+              <li>Deep Learning Fundamentals — FaraDars, 2025</li>
+              <li>Machine Learning (Andrew Ng) — Coursera, 2025</li>
+              <li>Podcast Production Workshop — Sharif, 2024</li>
+            </ul>
+          </article>
+          <article class="card card-pad" data-reveal>
+            <h3><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>Awards &amp; Service</h3>
+            <ul class="plain-list">
+              <li>Top 1000, Iran National University Entrance Exam, 2018</li>
+              <li>Mathematics &amp; Computer Olympiad Award, 2016</li>
+              <li>Head Editor, Sharif Civil Engineering Magazine, 2019–2020</li>
+              <li>Education &amp; Media Volunteer, Green Future Charity, 2021–2024</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow-light">Contact</p>
+            <h2>Let's work on water together</h2>
+            <p>
+              I am open to research collaboration, doctoral opportunities, and
+              consulting work in hydrology, remote sensing, and environmental
+              data science.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-light" href="mailto:ali.bakhtiari.research@gmail.com">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              Email me
+            </a>
+            <a class="btn btn-ghost" href="assets/Ali-Bakhtiari-CV.pdf" download>
+              <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+              Download CV (PDF)
+            </a>
+          </div>
+          <p class="contact-meta">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Tehran, Iran</span>
+            <a href="mailto:ali.bakhtiari.research@gmail.com">ali.bakhtiari.research@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> Ali Bakhtiari</p>
+      <p>Built with HTML, CSS, and a little JavaScript · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
