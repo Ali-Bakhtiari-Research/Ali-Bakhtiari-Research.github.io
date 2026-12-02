@@ -35,7 +35,7 @@ Run these from this directory, replacing `USERNAME`:
 git config user.name  "Your Name"
 git config user.email "you@example.com"
 
-git remote add origin https://github.com/USERNAME/USERNAME.github.io.git
+git remote add origin https://github.com/Ali-Bakhtiari-Research/Ali-Bakhtiari-Research.github.io.git
 git branch -M main
 git add .
 git commit -m "Initial resume page"
