@@ -73,7 +73,6 @@ Everything visible lives in these files:
 | `style.css` | Theme variables, gradient cards, responsive layout, reveal animations, print/PDF styling |
 | `script.js` | Dark/light toggle, mobile menu, sticky-header state, scroll reveals |
 | `favicon.svg` | Gradient "AB" monogram shown in the browser tab |
-| `assets/Ali-Bakhtiari-CV.pdf` | The downloadable CV behind both "Download CV" buttons |
 | `.nojekyll` | Tells GitHub to serve files as-is instead of running Jekyll |
 
 The design is adapted from the portfolio at <https://mr-holy.github.io/>: a
@@ -89,13 +88,13 @@ thesis, publications, manuscripts in preparation, teaching, skills, courses,
 languages, and awards. Dates are plain text, so write them in whatever format
 you prefer.
 
-**The CV PDF is published.** GitHub Pages serves every file in the repository,
-so `assets/Ali-Bakhtiari-CV.pdf` is publicly downloadable at
-`https://USERNAME.github.io/assets/Ali-Bakhtiari-CV.pdf` even if no page links
-to it. These files are generated from the CV, so delete the `assets/` folder
-and the two `Download CV` links if you would rather not publish it. Never put
-anything private (phone numbers, referee contacts, unpublished data) in this
-repository.
+**The CV PDF is temporarily unpublished.** GitHub Pages serves every file in
+the repository, so a committed PDF is publicly downloadable even without a
+link. `assets/Ali-Bakhtiari-CV.pdf` was therefore removed from the repo and the
+two `Download CV` buttons were taken out of `index.html`. The file is still in
+git history; restore it with `git checkout <commit> -- assets/Ali-Bakhtiari-CV.pdf`.
+Never put anything private (phone numbers, referee contacts, unpublished data)
+in this repository.
 
 Fonts come from Google Fonts (Inter). They load over the network; if that is
 blocked, the page falls back to the system font stack and still works. No
