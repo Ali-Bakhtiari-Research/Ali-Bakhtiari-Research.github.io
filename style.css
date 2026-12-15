@@ -177,6 +177,26 @@ button {
   border-block: 1px solid hsl(var(--border));
 }
 
+#about {
+  background-color: hsl(var(--bg));
+  background-image:
+    linear-gradient(hsl(var(--bg) / 0.48), hsl(var(--bg) / 0.48)),
+    url("assets/peoria-illinois.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+#experience {
+  background-color: hsl(var(--bg));
+  background-image:
+    linear-gradient(hsl(var(--bg) / 0.45), hsl(var(--bg) / 0.45)),
+    url("assets/adirondacks-new-york.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 section[id] {
   scroll-margin-top: 5rem;
 }
@@ -629,6 +649,15 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 0.7fr);
   gap: 3rem;
   align-items: start;
+}
+
+.about-copy {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid hsl(var(--border) / 0.8);
+  border-radius: var(--radius);
+  background: hsl(var(--surface) / 0.92);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(4px);
 }
 
 .about-copy h2 {
