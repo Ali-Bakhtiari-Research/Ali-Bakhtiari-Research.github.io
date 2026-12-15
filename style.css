@@ -197,6 +197,16 @@ button {
   background-size: cover;
 }
 
+#education {
+  background-color: hsl(var(--bg));
+  background-image:
+    linear-gradient(hsl(var(--bg) / 0.52), hsl(var(--bg) / 0.52)),
+    url("assets/sharif-civil-school.jfif");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 section[id] {
   scroll-margin-top: 5rem;
 }
