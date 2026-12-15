@@ -534,16 +534,14 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 }
 
 .hero-avatar {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 4.5rem;
   height: 4.5rem;
   border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
   background: #ffffff;
-  color: hsl(var(--primary-strong));
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  object-fit: cover;
+  object-position: center 35%;
 }
 
 .hero-card h2 {
@@ -1017,6 +1015,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 .instructor {
   color: hsl(var(--muted));
   font-size: 0.8rem;
+}
+
+.instructor a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* Skills */
