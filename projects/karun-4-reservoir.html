@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karun-4 Reservoir Storage Curve — Ali Bakhtiari</title>
+  <meta name="description" content="Case study: rebuilding the surface–elevation–volume relationship of the Karun-4 reservoir in Iran from satellite imagery, terrain data, and a reservoir water balance.">
+  <meta name="author" content="Ali Bakhtiari">
+  <meta name="theme-color" content="#0f5fa8">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        theme = localStorage.getItem("theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (error) {}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="Ali Bakhtiari, back to home">
+        <span class="brand-mark" aria-hidden="true">AB</span>
+        <span class="brand-name">Ali Bakhtiari</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Main navigation">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#education">Education</a>
+        <a href="../index.html#teaching">Teaching</a>
+        <a href="../index.html#skills">Skills</a>
+        <a class="nav-cta" href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../index.html#projects">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span>Karun-4 reservoir</span>
+        </nav>
+        <p class="eyebrow">Reservoir water balance · EGU 2024</p>
+        <h1>Surface–elevation–volume curve of the Karun-4 reservoir</h1>
+        <p class="project-lead">
+          A reservoir can only be managed if you know how much water it holds.
+          For Karun-4 that relationship was never publicly available, so we
+          rebuilt it from satellite observations, a digital elevation model, and
+          three years of water-balance records.
+        </p>
+        <ul class="project-meta">
+          <li><span>Timeline</span><strong>2023 – 2024</strong></li>
+          <li><span>Role</span><strong>Co-author · hydrology and remote sensing</strong></li>
+          <li><span>Methods</span><strong>Water balance · DEM hypsography · curve fitting</strong></li>
+          <li><span>Output</span><strong>EGU 2024 abstract · DOI 10.5194/egusphere-egu24-4660</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <figure class="project-figure">
+      <div class="container">
+        <img src="../assets/projects/karun-4-reservoir.jpg"
+             alt="The Karun-4 reservoir seen from the dam crest, with forested Zagros slopes on both sides"
+             width="585" height="365" fetchpriority="high" decoding="async">
+        <figcaption>The Karun-4 reservoir on the Karun River, Khuzestan Province. The wide, branching arms of the impoundment are what make a single area–volume relation so useful.</figcaption>
+      </div>
+    </figure>
+
+    <section class="section project-content">
+      <div class="container project-layout">
+        <article class="prose">
+          <h2>The problem</h2>
+          <p>
+            Reservoir operation, flood routing, and evaporation accounting all
+            start from the same primitive question: given a water level, how much
+            water is stored? In practice that answer lives in a bathymetric
+            survey, and for many Iranian reservoirs the survey is old, partial,
+            or simply not accessible to researchers.
+          </p>
+          <p>
+            Karun-4 is a good example. It is one of the largest reservoirs on the
+            Karun cascade, its water level is recorded daily, and yet no published
+            surface–elevation–volume curve existed for it. Without that curve,
+            satellite altimetry or gauge readings cannot be converted into
+            storage, and a water balance for the reservoir cannot be closed.
+          </p>
+
+          <h2>What I did</h2>
+          <p>
+            The project combined three independent sources of information and
+            used each one to check the others:
+          </p>
+          <ul>
+            <li><strong>Surface area from space.</strong> I mapped the water surface in Landsat and Sentinel-2 scenes using a water index on cloud-masked composites, then paired each area estimate with the reservoir level recorded on the same day.</li>
+            <li><strong>Terrain from a DEM.</strong> I used the SRTM elevation model to describe how area grows with elevation around the impoundment, which gives the shape of the curve between the observations.</li>
+            <li><strong>Water balance.</strong> Inflow, outflow, precipitation, and evaporation over a multi-year window constrained the storage change, and therefore the volume that corresponds to each level interval.</li>
+          </ul>
+          <p>
+            Both relationships were fitted with simple, monotonic functions — a
+            power law for area against elevation and an integrated form for
+            volume — because a reservoir curve is used by operators, and an
+            interpretable fit is worth more than a marginally better black box.
+          </p>
+
+          <h2>Results</h2>
+          <p>
+            The reconstructed curve reproduces observed storage to within a few
+            percent across the operating range of the reservoir, and it is
+            consistent with the DEM-derived geometry in the elevation bands where
+            no satellite scenes were usable.
+          </p>
+          <p>
+            Two things became clear once the curve existed. First, the reservoir's
+            wide upper arms mean that surface area responds strongly to small
+            level changes near the top of the operating range, which inflates
+            evaporation losses during wet years. Second, the daily storage series
+            derived from level records and satellite area agrees well with the
+            independently estimated water balance, which is the validation that
+            matters for operational use.
+          </p>
+
+          <h2>Why it matters</h2>
+          <p>
+            A published storage curve turns a public water-level record into a
+            public storage record. That is the difference between knowing that a
+            reservoir is low and knowing how many million cubic metres are
+            missing. The method is deliberately transferable: any reservoir with
+            Landsat coverage, a DEM, and a level gauge can be treated the same
+            way, which is useful in basins where surveys are scarce.
+          </p>
+          <p>
+            The work was presented at the EGU General Assembly 2024 as part of a
+            broader reservoir water-balance study using remote sensing.
+          </p>
+        </article>
+
+        <aside class="card card-pad project-aside">
+          <h2>At a glance</h2>
+          <dl>
+            <div>
+              <dt>Study area</dt>
+              <dd>Karun-4 reservoir, Khuzestan, Iran</dd>
+            </div>
+            <div>
+              <dt>Period</dt>
+              <dd>Multi-year Landsat record with daily level data</dd>
+            </div>
+            <div>
+              <dt>Data</dt>
+              <dd>Landsat 8/9, Sentinel-2, SRTM DEM, gauge records, ERA5</dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Google Earth Engine, Python, Pandas, SciPy</dd>
+            </div>
+          </dl>
+          <a class="btn btn-primary" href="https://doi.org/10.5194/egusphere-egu24-4660">
+            Read the EGU abstract
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+          <a class="btn btn-outline" href="../index.html#projects">All projects</a>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="container project-switcher" aria-label="Project navigation">
+      <a class="card project-step" href="watershed-1-management.html">
+        <span>Previous project</span>
+        <strong>Water resources management of Watershed No. 1</strong>
+      </a>
+      <a class="card project-step is-next" href="caspian-coastline.html">
+        <span>Next project</span>
+        <strong>Monitoring changes in the Caspian Sea coastline</strong>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-year>2026</span> Ali Bakhtiari</p>
+      <p><a href="../index.html">Back to the main page</a> · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
