@@ -1177,11 +1177,44 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   gap: 0.4rem;
 }
 
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  width: 100%;
+  padding-top: 0.75rem;
+}
+
+.contact-detail {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.contact-label {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-primary {
+  margin-left: 0.35rem;
+  padding: 0.12rem 0.45rem;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 0.62rem;
+  vertical-align: 0.08em;
+}
+
 .contact-meta a {
   color: #ffffff;
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.4);
   text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
 }
 
 /* Footer */
@@ -1404,6 +1437,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 
   .contact-actions .btn {
     flex: 1 1 100%;
+  }
+
+  .contact-details {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
   }
 
   .footer-inner {
